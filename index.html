@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morning crypto note</title>
+<meta name="claude:search" content="A live morning market note on Bitcoin and Ether in the style an OTC sales desk sends to institutional clients. It shows spot prices, key levels, perpetual funding, futures basis against Fed funds and the week's US macro events, with a button that copies a plain-text version for Telegram or email. Dark blue header band, white panels and magenta highlights, built for a phone.">
+<meta name="description" content="Live BTC and ETH morning note: spot, key levels, funding, basis and macro calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0e1a3a);--ink:light-dark(#0b1f4b,#e8ecf6);--mut:light-dark(#4a5878,#a9b4cf);--line:light-dark(#d6dceb,#22305a);--band:#0b1f4b;--acc:#e0115f;--up:light-dark(#0a7a4b,#4fd69c);--dn:light-dark(#c4123f,#ff6b8e);--yd:light-dark(#7d8fbf,#6c80b8);--wk:light-dark(#dbe2f3,#1d2a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+header.top{background:var(--band);color:#fff;padding:22px 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#c9d3ee;margin-bottom:12px}
+.meta b{color:#fff;font-weight:600}
+h1{font-size:clamp(28px,6vw,48px);max-width:22ch}
+.by{margin:12px 0 0;font-size:14px;color:#c9d3ee}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc)}
+button:focus-visible,a:focus-visible{outline:3px solid #ffcc33;outline-offset:2px}
+.status{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.chip{padding:3px 10px;border-radius:99px;background:#ffffff1a;color:#fff}
+.chip.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4fd69c;margin-right:6px}
+.chip.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6b8e;margin-right:6px}
+.banner{background:#ffcc33;color:#0b1f4b;padding:10px 0;font-size:14px;font-weight:500}
+.banner[hidden]{display:none}
+main{padding:20px 0 40px}
+.assets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.asset,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.asset header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.asset h3{font-size:22px}.asset h3 small{font:500 13px "Red Hat Text";color:var(--mut);margin-left:6px}
+.chg{margin:0;font:700 20px "Red Hat Display"}.chg small{font:500 12px "Red Hat Text";color:var(--mut)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.big{font:700 clamp(40px,9vw,56px)/1 "Red Hat Display";margin:8px 0 6px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--mut);font-size:14px}
+.spark{width:100%;height:56px;margin:12px 0 6px;display:block}
+.spark polyline{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}
+.rail{position:relative;height:16px;background:var(--wk);border-radius:8px;margin:16px 0 4px;overflow:visible;background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+.rail i{position:absolute;top:0;height:16px;border-radius:8px}
+.rail .band{background:var(--wk)}
+.rail .yd{background:var(--yd);top:4px;height:8px}
+.rail .dot{width:18px;height:18px;top:-1px;margin-left:-9px;background:var(--acc);border:3px solid var(--panel);border-radius:50%}
+.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--mut);margin:8px 0}
+.key i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:-4px}
+.k1{background:var(--wk);border:1px solid var(--yd)}.k2{background:var(--yd)}.k3{background:var(--acc);border-radius:50%!important;width:9px!important;height:9px!important}.k4{background:var(--acc);opacity:.35}
+.lv{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.lv li{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:7px 10px;border-radius:8px;background:light-dark(#f4f6fb,#13214a);font-size:14px}
+.lv li span{color:var(--mut);grid-column:1/-1;font-size:12px}.lv li b{font-weight:600}.lv li em{font-style:normal;color:var(--mut);font-size:13px;text-align:end}
+.lv li.now{background:var(--acc);color:#fff}.lv li.now span,.lv li.now em{color:#ffe3ee}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+h2{font-size:24px;margin-bottom:12px}
+.desk ul{margin:0;padding-left:20px}.desk li{margin:0 0 10px;max-width:70ch}
+.desk li:first-child::marker{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px "Red Hat Text";color:var(--mut);text-align:start;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{font-weight:700;color:var(--acc)}
+.bars h4{font-size:15px;margin:10px 0 6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar .lb{color:var(--mut)}.bar b{text-align:end}
+.bar .tr{position:relative;height:14px;background:light-dark(#f0f2f8,#13214a);border-radius:7px}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:7px}
+.bar .tr s{position:absolute;top:-3px;bottom:-3px;background:var(--acc);opacity:.35;border-radius:3px}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cal time{font-size:13px;color:var(--mut)}.cal time b{display:block;font-size:15px;color:var(--ink)}
+.cal p{margin:0;font-weight:600}.cal small{display:block;color:var(--mut);font-size:13px}.cal .src a{color:var(--mut)}
+.warn{color:var(--dn);font-weight:500}
+footer{font-size:13px;color:var(--mut);padding:0 0 40px}
+footer p{max-width:80ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.copybox{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Menlo,monospace;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.copybox[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:13px}td,th{padding-inline:4px}.bar{grid-template-columns:7.2em minmax(0,1fr) 3.6em}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="meta"><span>Morning note</span><span id="date">BTC &amp; ETH</span><span>Data as of <b id="asof">loading…</b></span></div>
+    <h1 id="headline">Reading the market…</h1>
+    <p class="by">Tin Long Vong, CFA · Indicative levels for discussion, not investment advice</p>
+    <div class="acts">
+      <button class="pri" id="copy" type="button">Copy for Telegram</button>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</header>
+<div class="banner" id="banner" hidden><div class="wrap" id="bannertext"></div></div>
+<main class="wrap">
+  <section class="assets" id="assets"></section>
+  <div class="grid2">
+    <section class="panel desk"><h2>Desk view</h2><ul id="desk"></ul></section>
+    <section class="panel"><h2>The week ahead (HKT)</h2><div id="macro"></div><p class="key" id="checked"></p></section>
+  </div>
+  <div class="grid2">
+    <section class="panel"><h2>Perpetual funding</h2><div id="funding"></div><p class="key">Annualized = rate per 8 hours × 3 × 365. "vs index" is the perpetual's premium to its index.</p></section>
+    <section class="panel"><h2>Futures basis vs Fed funds</h2><div id="basis"></div></section>
+  </div>
+  <textarea class="copybox" id="copybox" readonly hidden aria-label="Plain-text note"></textarea>
+</main>
+<footer class="wrap">
+  <p>Live data is read in your browser from the public market APIs of OKX (spot, index, perpetuals, quarterly futures, daily candles) and Deribit (futures, perpetuals, index), and refreshes every 60 seconds while the page is open. Levels use UTC daily candles. Basis is annualized against each venue's index with expiry at 08:00 UTC. If a venue cannot be reached, its sections say so; if none can, the page shows the last saved snapshot and labels it.</p>
+  <p>The macro calendar is a fixed list, each date checked against two sources on <span id="mc"></span>; it needs a manual update as events pass. Fed funds range as of the <a id="fedsrc" href="#" target="_blank" rel="noopener">Dec 9, 2026 FOMC statement</a>.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="note.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const N = window.Note;
+  let current = null, timer = null, busy = false;
+
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); }
+
+  function render(d, mode) {
+    current = d;
+    const t = Date.parse(d.asOf);
+    $('asof').textContent = N.hm(t) + ' HKT';
+    $('date').textContent = N.hkt(t, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    $('headline').textContent = N.headline(d);
+    $('assets').innerHTML = N.assetCard('BTC', d.assets.BTC) + N.assetCard('ETH', d.assets.ETH);
+    $('desk').innerHTML = d.desk.map(s => '<li>' + N.esc(s) + '</li>').join('') || '<li>No data to comment on yet.</li>';
+    $('funding').innerHTML = N.fundingTable(d);
+    $('basis').innerHTML = N.basisBars(d);
+    $('macro').innerHTML = N.macroList(d);
+    $('status').innerHTML = Object.entries(d.venues).map(([v, ok]) => '<span class="chip ' + (ok ? 'ok' : 'bad') + '">' + N.esc(v) + (ok ? (mode === 'live' ? ' live' : ' saved') : ' unavailable') + '</span>').join('');
+    const b = $('banner');
+    if (mode === 'saved') { $('bannertext').textContent = 'Live prices could not be reached from this page, so this is the saved snapshot from ' + N.hkt(t, { day: 'numeric', month: 'short' }) + ', ' + N.hm(t) + ' HKT.'; b.hidden = false; }
+    else b.hidden = true;
+  }
+
+  async function load() {
+    if (busy) return; busy = true; $('refresh').textContent = 'Refreshing…';
+    try {
+      const pack = await N.fetchRaw();
+      if (Object.keys(pack.raw).length) render(N.compute(pack), 'live');
+      else if (!current || current._saved) {
+        const snap = await fetch('snapshot.json', { cache: 'no-store' }).then(r => r.json());
+        const d = N.compute(snap); d._saved = true; render(d, 'saved');
+      } else toast('Could not refresh. Showing the last good read.');
+    } catch (e) {
+      if (!current) $('headline').textContent = 'Market data could not be loaded';
+      toast('Could not refresh.');
+    } finally { busy = false; $('refresh').textContent = 'Refresh'; }
+  }
+
+  async function copy() {
+    if (!current) return;
+    const text = N.plainText(current, 'Tin Long Vong, CFA');
+    try { await navigator.clipboard.writeText(text); toast('Note copied. Paste it into Telegram or email.'); }
+    catch (e) { const box = $('copybox'); box.value = text; box.hidden = false; box.focus(); box.select(); box.scrollIntoView({ block: 'center' }); toast('Copy was blocked here. The text is selected below.'); }
+  }
+
+  $('copy').addEventListener('click', copy);
+  $('refresh').addEventListener('click', load);
+  $('mc').textContent = N.MACRO_CHECKED;
+  $('checked').textContent = 'Each date checked against two sources on ' + N.MACRO_CHECKED + '.';
+  $('fedsrc').href = N.FED.src;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+  timer = setInterval(() => { if (!document.hidden) load(); }, 60000);
+  load();
+}
+</script>
+</body>
+</html>
