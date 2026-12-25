@@ -205,7 +205,7 @@
   function assetCard(a, o) {
     if (!o || !o.ok) return '<article class="asset"><h3>' + a + '</h3><p class="warn">' + a + ' spot could not be read from OKX.</p></article>';
     return '<article class="asset"><header><h3>' + a + '<small>/USDT, OKX</small></h3><p class="chg ' + (o.chg24h >= 0 ? 'up' : 'dn') + '">' + esc(pct(o.chg24h)) + ' <small>24h</small></p></header>' +
-      '<p class="big">' + esc(px(a, o.spot)) + '</p><p class="sub">Bid ' + esc(px(a, o.bid)) + ' / Ask ' + esc(px(a, o.ask)) + ' · 24h range ' + esc(px(a, o.low24h)) + ' to ' + esc(px(a, o.high24h)) +
+      '<p class="big">' + esc(px(a, o.spot)) + '</p><p class="sub">Bid ' + esc(nf(o.bid, a === 'BTC' ? 1 : 2)) + ' / Ask ' + esc(nf(o.ask, a === 'BTC' ? 1 : 2)) + ' · 24h range ' + esc(px(a, o.low24h)) + ' to ' + esc(px(a, o.high24h)) +
       ' · 24h volume US$' + esc(nf(o.volUsd / 1e6, 0)) + 'M</p>' + spark(o) + ladder(a, o) + '</article>';
   }
   function fundingTable(d) {
